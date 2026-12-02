@@ -102,7 +102,7 @@ if(o=='&'){const s=T(x);if(Q(s))return s;const t=T(y);return Q(t)?t:s+t}
 if(o=='='||o=='<>'||o=='<'||o=='>'||o=='<='||o=='>='){if(Q(x))return x;if(Q(y))return y;const s=Z(x,y);return o=='='?s===0:o=='<>'?s!==0:o=='<'?s<0:o=='>'?s>0:o=='<='?s<=0:s>=0}
 const s=N(x);if(Q(s))return s;const t=N(y);if(Q(t))return t;
 if(o==='/')return t===0?d:J(s/t);
-if(o==='^'){if(s===0)return t===0?w:t<0?d:0;const p=Math.pow(s,t);return p!==p?w:J(p)}
+if(o==='^'){if(s===0)return t===0?w:t<0?d:0;const p=s**t;return p!==p?w:J(p)}
 return J(o=='+'?s+t:o=='-'?s-t:s*t)}
 const h=x=>Q(x)?x[0]:typeof x=='boolean'?(x?'TRUE':'FALSE'):typeof x=='string'?JSON.stringify(x):String(x||0);
 return L.map(y=>y.k+'\t'+h(g(y.c,y.r))+'\n').join('')};
